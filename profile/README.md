@@ -1,6 +1,6 @@
 # cap2UI5
 
-Build UI5 Apps Purely in CAP: abap2UI5 as a CAP plugin.
+Build UI5 Apps Purely in JavaScript: abap2UI5 as a CAP plugin.
 
 Write SAPUI5 apps as plain JavaScript classes in your CAP project - without a separate
 frontend, without an OData service of their own, without a manifest to tune.
