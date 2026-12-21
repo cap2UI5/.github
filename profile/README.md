@@ -1,11 +1,23 @@
-# Build SAPUI5 apps entirely from your CAP backend
+<p align="center">
+  <a href="https://cap2ui5.github.io/"><img src="https://raw.githubusercontent.com/cap2UI5/.github/main/profile/cover.svg" alt="cap2UI5 — Build UI5 apps entirely from your CAP backend" width="100%"></a>
+</p>
 
-Write your UI and event handlers in JavaScript. CAP supplies the services and database.
-The plugin runs abap2UI5's own runtime and delivers the SAPUI5 frontend.
+<p align="center">
+  <a href="https://cap2ui5.github.io/samples/lab.html"><strong>Open the code lab ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://cap2ui5.github.io/docs/guide/getting-started">Quickstart</a> &nbsp; · &nbsp;
+  <a href="https://cap2ui5.github.io/samples/">76 examples</a> &nbsp; · &nbsp;
+  <a href="https://cap2ui5.github.io/docs/">Documentation</a>
+</p>
 
-[Start a CAP app](https://cap2ui5.github.io/docs/guide/getting-started) ·
-[Bring an ABAP app](https://cap2ui5.github.io/docs/guide/migration-from-abap2ui5) ·
-[Connect an AI agent](https://cap2ui5.github.io/docs/guide/agents)
+[![npm](https://img.shields.io/npm/v/@cap2ui5/cds-plugin?label=cds-plugin)](https://www.npmjs.com/package/@cap2ui5/cds-plugin)
+[![CI](https://github.com/cap2UI5/cap2UI5/actions/workflows/ci.yml/badge.svg)](https://github.com/cap2UI5/cap2UI5/actions/workflows/ci.yml)
+[![Samples](https://github.com/cap2UI5/samples/actions/workflows/test.yml/badge.svg)](https://github.com/cap2UI5/samples/actions/workflows/test.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-177969)](https://github.com/cap2UI5/cap2UI5/blob/main/LICENSE)
+
+Write UI5 views and event handlers in **JavaScript or TypeScript** alongside your CAP services.
+The plugin hosts the abap2UI5 runtime. The browser renders UI5 controls, CAP handles events and your database stores the draft.
+
+## Start with one event
 
 In a CAP project with the CDS development kit installed, run
 
@@ -15,14 +27,25 @@ cds add cap2ui5
 cds watch
 ```
 
-| Project | Start here |
+| If you work with | Start here |
 | --- | --- |
-| [cap2UI5](https://github.com/cap2UI5/cap2UI5) | CAP plugin, translator and MCP endpoint. Check the [published plugin](https://www.npmjs.com/package/@cap2ui5/cds-plugin) for the current package layout. |
-| [samples](https://github.com/cap2UI5/samples) | Compare JavaScript with the original ABAP and try the examples locally. |
-| [samples-stack](https://github.com/cap2UI5/samples-stack) | Run OData and RFC integrations with local mocks or connect a system. |
-| [docs](https://cap2ui5.github.io/docs/) | Guides, API reference and examples. |
+| CAP and Node.js | [Build a screen](https://cap2ui5.github.io/docs/guide/typescript) · [Plugin source](https://github.com/cap2UI5/cap2UI5) |
+| ABAP | [Translate an app](https://cap2ui5.github.io/docs/guide/migration-from-abap2ui5) · [Compare original and JavaScript](https://github.com/cap2UI5/samples) |
+| AI agents | [Connect over MCP](https://cap2ui5.github.io/docs/guide/agents) · [Try a human handover](https://cap2ui5.github.io/) |
+| SAP integrations | [Run OData, RFC and workflow examples with mocks](https://github.com/cap2UI5/samples-stack) |
+
+## From a search to a purchase approval
+
+[![Purchase order list with supplier, amount and status. Open the walkthrough](https://cap2ui5.github.io/orders.png)](https://cap2ui5.github.io/#walkthrough)
+
+An agent finds open orders. A reviewer checks the supplier and submits a request.
+The admin view records the decision. [Watch the 21-second demo](https://cap2ui5.github.io/#walkthrough) or
+[run the workshop locally](https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md#purchase-approvals).
+
+## Join the project
 
 [Ask a question](https://github.com/cap2UI5/cap2UI5/discussions) ·
-[Roadmap](https://github.com/cap2UI5/.github/blob/main/ROADMAP.md) ·
+[Find a first issue](https://github.com/issues?q=org%3Acap2UI5+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) ·
 [Contribute](https://github.com/cap2UI5/.github/blob/main/CONTRIBUTING.md) ·
-[MIT license](https://github.com/cap2UI5/cap2UI5/blob/main/LICENSE)
+[Roadmap](https://github.com/cap2UI5/.github/blob/main/ROADMAP.md) ·
+[Improve the docs](https://github.com/cap2UI5/docs)
