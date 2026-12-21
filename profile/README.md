@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://cap2ui5.github.io/"><img src="https://raw.githubusercontent.com/cap2UI5/.github/main/profile/cover.svg" alt="cap2UI5 — Build SAPUI5 apps entirely from your CAP backend" width="100%"></a>
+  <a href="https://cap2ui5.github.io/"><img src="https://raw.githubusercontent.com/cap2UI5/.github/main/profile/cover.svg" alt="cap2UI5 — Build UI5 apps entirely from your CAP backend" width="100%"></a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 [![Samples](https://github.com/cap2UI5/samples/actions/workflows/test.yml/badge.svg)](https://github.com/cap2UI5/samples/actions/workflows/test.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-177969)](https://github.com/cap2UI5/cap2UI5/blob/main/LICENSE)
 
-Write SAPUI5 views and event handlers in **JavaScript or TypeScript** alongside your CAP services.
+Write UI5 views and event handlers in **JavaScript or TypeScript** alongside your CAP services.
 The plugin hosts the abap2UI5 runtime. The browser renders UI5 controls, CAP handles events and your database stores the draft.
 
 ## Start with one event

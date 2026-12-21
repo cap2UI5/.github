@@ -1,7 +1,7 @@
 import {execFileSync} from "node:child_process";
 const repos = {
-  cap2UI5:["Build SAPUI5 apps from your CAP backend with JavaScript, TypeScript and AI agents.","","typescript mcp abap2ui5"],
-  samples:["Explore 76 SAPUI5 examples with ABAP originals, JavaScript and downloadable CAP projects.","samples/","playground javascript abap"],
+  cap2UI5:["Build UI5 apps from your CAP backend with JavaScript, TypeScript and AI agents.","","typescript mcp abap2ui5"],
+  samples:["Explore 76 UI5 examples with ABAP originals, JavaScript and downloadable CAP projects.","samples/","playground javascript abap"],
   "samples-stack":["Run SAP integration demos with CAP, OData, RFC, workflow and human approvals.","#walkthrough","odata sap-btp workflow"],
   docs:["Guides, API reference and migration help for cap2UI5.","docs/","documentation vitepress"],
   "cap2UI5.github.io":["Try cap2UI5 in your browser and choose your first project.","","github-pages"],
