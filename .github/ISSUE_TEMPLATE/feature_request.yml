@@ -1,0 +1,32 @@
+{
+  "name": "Feature request",
+  "description": "Describe a missing capability",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove credentials, personal data and internal URLs. Report sensitive problems privately."
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field0",
+      "attributes": {
+        "label": "What task is difficult today?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field1",
+      "attributes": {
+        "label": "What should a working solution do?"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}

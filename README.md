@@ -1,7 +1,5 @@
-# .github
+# Organization defaults
 
-The profile of the cap2UI5 organisation: `profile/README.md` is what
-<https://github.com/cap2UI5> shows.
-
-Its project list is the same as on the start page <https://cap2ui5.github.io>
-(repository `cap2UI5.github.io`). A change of a project or its status goes into both.
+GitHub displays profile/README.md on the organization page. Shared community
+files apply to repositories without local overrides. Use ROADMAP.md for
+proposed milestones and link releases from the project that ships them.

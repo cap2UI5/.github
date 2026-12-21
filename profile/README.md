@@ -1,30 +1,28 @@
-# cap2UI5
+# Build SAPUI5 apps entirely from your CAP backend
 
-Server-driven UI5 for CAP.
+Write your UI and event handlers in JavaScript. CAP supplies the services and database.
+The plugin runs abap2UI5's own runtime and delivers the SAPUI5 frontend.
 
-A CAP plugin that hosts abap2UI5's own runtime. Write complete SAPUI5 apps as plain JavaScript
-classes in your CAP project - no separate frontend, no XML by hand, no manifest tuning.
+[Start a CAP app](https://cap2ui5.github.io/docs/guide/getting-started) ·
+[Bring an ABAP app](https://cap2ui5.github.io/docs/guide/migration-from-abap2ui5) ·
+[Connect an AI agent](https://cap2ui5.github.io/docs/guide/agents)
 
-**Documentation:** <https://cap2ui5.github.io/docs/>
+In a CAP project with the CDS development kit installed, run
 
-## Projects
+```sh
+npm add @cap2ui5/cds-plugin
+cds add cap2ui5
+cds watch
+```
 
-| Project | What it does | Status |
-| --- | --- | --- |
-| [cap2UI5](https://github.com/cap2UI5/cap2UI5) | The CAP plugin `@cap2ui5/cds-plugin`, the ABAP-to-JavaScript translator `abap2js` and an MCP endpoint for agents | Available |
-| [samples](https://github.com/cap2UI5/samples) | The abap2UI5 samples as cap2UI5 apps, translated line by line from their ABAP originals | Available |
-| [samples-stack](https://github.com/cap2UI5/samples-stack) | Apps that read an OData service and call a function module in an SAP system - mocked until one is configured | In work |
-| [docs](https://github.com/cap2UI5/docs) | The documentation: quickstart, guide, API and the way from an ABAP app to a cap2UI5 app | Available |
+| Project | Start here |
+| --- | --- |
+| [cap2UI5](https://github.com/cap2UI5/cap2UI5) | CAP plugin, translator and MCP endpoint. Check the [published plugin](https://www.npmjs.com/package/@cap2ui5/cds-plugin) for the current package layout. |
+| [samples](https://github.com/cap2UI5/samples) | Compare JavaScript with the original ABAP and try the examples locally. |
+| [samples-stack](https://github.com/cap2UI5/samples-stack) | Run OData and RFC integrations with local mocks or connect a system. |
+| [docs](https://cap2ui5.github.io/docs/) | Guides, API reference and examples. |
 
-## What they have in common
-
-- **It is abap2UI5.** The backend is abap2UI5's own code, transpiled to JavaScript: frontend,
-  backend and protocol come from one release.
-- **One npm package.** `npm add @cap2ui5/cds-plugin`, then `cds watch`. Apps, sessions and
-  authorization are your CAP project's own.
-- **MIT licence.** Free to use, also in commercial products.
-
-## Contributing
-
-Issues and pull requests are welcome in the repository of each project. `AGENTS.md` there says
-how its code is built and tested.
+[Ask a question](https://github.com/cap2UI5/cap2UI5/discussions) ·
+[Roadmap](https://github.com/cap2UI5/.github/blob/main/ROADMAP.md) ·
+[Contribute](https://github.com/cap2UI5/.github/blob/main/CONTRIBUTING.md) ·
+[MIT license](https://github.com/cap2UI5/cap2UI5/blob/main/LICENSE)
