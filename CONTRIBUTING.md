@@ -15,3 +15,9 @@ Start from main and open a focused pull request with reproduction steps and test
 Include release notes for changes visible to users. Remove credentials, customer data and
 private URLs from fixtures and screenshots. Share conduct concerns privately with a
 maintainer through a contact listed on their GitHub profile or use GitHub's report menu.
+
+For a first contribution, try adding a keyboard navigation test to the
+gallery, a troubleshooting example to the guide, or a mock response to a
+workshop. Open a contributor task with the expected result. Maintainers can
+add `good first issue` when the work is self-contained and has local checks.
+Use `help wanted` for larger tasks that would benefit from another contributor.
