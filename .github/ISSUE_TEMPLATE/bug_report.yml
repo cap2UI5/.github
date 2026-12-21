@@ -1,0 +1,42 @@
+{
+  "name": "Bug report",
+  "description": "Report reproducible unexpected behavior",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove credentials, personal data and internal URLs. Report sensitive problems privately."
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field0",
+      "attributes": {
+        "label": "Node, CAP, plugin and runtime versions"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field1",
+      "attributes": {
+        "label": "Minimal reproduction using synthetic data"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field2",
+      "attributes": {
+        "label": "Expected and actual result"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}

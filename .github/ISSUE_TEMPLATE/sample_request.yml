@@ -1,0 +1,32 @@
+{
+  "name": "Sample request",
+  "description": "Suggest a runnable example",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove credentials, personal data and internal URLs. Report sensitive problems privately."
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field0",
+      "attributes": {
+        "label": "What would you like to learn?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "field1",
+      "attributes": {
+        "label": "Which systems or mocks should the example use?"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}
