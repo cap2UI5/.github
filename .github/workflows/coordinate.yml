@@ -9,7 +9,7 @@ on:
         description: Samples version (defaults to the next patch)
       phase:
         type: choice
-        options: [plan, core, tag-core, samples, tag-samples, channel]
+        options: [plan, core, tag-core, samples, tag-samples, channel, finish]
         required: true
         default: plan
 permissions:

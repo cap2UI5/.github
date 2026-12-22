@@ -30,7 +30,7 @@ docs, samples, samples-stack and cap2UI5.github.io. Run from .github.
 
 Use **Coordinate release** on main. Protect the release environment with
 reviewers. Supply a short-lived RELEASE_GITHUB_TOKEN scoped to the six repos
-for writing contents and draft PRs, reading Actions and checks and updating
+for writing contents and draft PRs, reading checks, rerunning Actions and updating
 workflow pins. Never supply npm credentials. Configure npm Trusted Publishers
 for each package in its owning repo and confirm the workflow file names above.
 The generator needs its first publication separately.
@@ -49,7 +49,12 @@ review boundaries. Never repeat a successful tag operation.
 5. Run channel. This checks registry versions, peer ranges and attestations
    and runs the fresh consumer test before drafting dependent updates.
    Merge the stack, docs and website before the community manifest.
-6. Dispatch Stable channel to check all deployed sites.
+6. After Pages deploys, run finish with the released core version. The
+   cross-repository check in the core tag workflow can fail while npm,
+   docs and samples still point at different versions. Finish verifies
+   the stable pins, portal and live sites first. It retries only a failed
+   verify-published / compare job for this tag and waits for the result.
+   A failed publication requires manual inspection.
 
 Run the read-only plan locally with `node scripts/coordinate.mjs 0.12.0`.
 An existing branch or tag is a stop condition. Inspect partially created

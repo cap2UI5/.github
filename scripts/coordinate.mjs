@@ -9,6 +9,26 @@ const read=file=>JSON.parse(readFileSync(file,"utf8"));
 const stable=read("stable.json");
 const valid=/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 assert.match(core||"",valid);
+if(phase==="finish"){
+  assert.equal(core,stable.core);
+  if(override)assert.equal(override,stable.samples);
+  const args={stdio:"inherit",env:{...process.env,GH_TOKEN:""}};
+  for(const name of ["release","portal","smoke"])execFileSync(process.execPath,["scripts/"+name+".mjs"],args);
+  const repo="cap2UI5/cap2UI5";
+  const run=JSON.parse(execFileSync("gh",["run","list","-R",repo,"--workflow","release.yml",
+    "--commit",stable.reference,"--event","push","--json","databaseId,headBranch,conclusion"])).find(r=>r.headBranch==="v"+core);
+  assert.ok(run,"No release workflow for the stable commit and tag");
+  const target=["-R",repo,String(run.databaseId)];
+  if(run.conclusion==="failure"){
+    const {jobs}=JSON.parse(execFileSync("gh",["run","view",...target,"--json","jobs"]));
+    const failed=jobs.filter(j=>j.conclusion==="failure");
+    assert.ok(failed.length===1 && failed[0].name==="verify-published / compare",
+      "Only the cross-repository comparison may be retried");
+    execFileSync("gh",["run","rerun",...target,"--failed"],{stdio:"inherit"});
+    execFileSync("gh",["run","watch",...target,"--exit-status"],{stdio:"inherit"});
+  }else assert.equal(run.conclusion,"success");
+  process.exit(0);
+}
 assert.ok(core.localeCompare(stable.core,"en",{numeric:true})>0,"Use a newer core version");
 assert.ok(["plan","core","tag-core","samples","tag-samples","channel"].includes(phase));
 const samples=override||stable.samples.replace(/\d+$/,patch=>String(Number(patch)+1));
@@ -47,8 +67,10 @@ if(phase==="channel"){
   run("gh","run","download",String(ci.id),"--repo","cap2UI5/cap2UI5","--name","postgres-load","--dir",dir);
   const rows=readFileSync(join(dir,"load.ndjson"),"utf8").trim().split("\n").map(line=>JSON.parse(line));
   const report={run:ci.id,sha:reference,rows};
-  const {parseLoad}=await import("../../cap2UI5.github.io/load-report.mjs");
-  parseLoad(report);
+  execFileSync(process.execPath,["--input-type=module","-e",
+    'import {parseLoad} from "./load-report.mjs"; parseLoad(JSON.parse(process.argv[1]))',JSON.stringify(report)],
+    {cwd:"../cap2UI5.github.io",env:{...process.env,GH_TOKEN:""}});
+
   process.env.CHANNEL_LOAD=JSON.stringify(report,null,2)+"\n";
   assert.equal(read("../samples/package.json").version,samples);
   execFileSync(process.execPath,["scripts/consumer-test.mjs","--published"],{cwd:"../core",stdio:"inherit",env:{...process.env,GH_TOKEN:""}});
