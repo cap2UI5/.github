@@ -1,0 +1,50 @@
+name: Coordinate release
+on:
+  workflow_dispatch:
+    inputs:
+      core:
+        description: Core version without v
+        required: true
+      samples:
+        description: Samples version (defaults to the next patch)
+      phase:
+        type: choice
+        options: [plan, core, tag-core, samples, tag-samples, channel]
+        required: true
+        default: plan
+permissions:
+  contents: read
+concurrency: release-coordinator
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Fetch main branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for repo in .github cap2UI5 samples samples-stack docs cap2UI5.github.io; do
+            dir=$repo
+            if [ "$repo" = cap2UI5 ]; then dir=core; fi
+            git clone -q --branch main --depth=1 "https://github.com/cap2UI5/$repo.git" "$dir"
+          done
+          test "$(git -C .github rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Run one reviewed phase
+        working-directory: .github
+        env:
+          GH_TOKEN: ${{ inputs.phase == 'plan' && github.token || secrets.RELEASE_GITHUB_TOKEN }}
+          CORE: ${{ inputs.core }}
+          SAMPLES: ${{ inputs.samples }}
+          PHASE: ${{ inputs.phase }}
+        run: |
+          test -n "$GH_TOKEN"
+          git config --global user.name 'cap2UI5 release'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git
+          node scripts/coordinate.mjs "$CORE" "$PHASE" "$SAMPLES"

@@ -12,10 +12,10 @@ for(const value of [next.core,next.samples,next.runtime])assert.match(value,/^\d
 assert.match(next.reference,/^[0-9a-f]{40}$/);
 const repos={
   core:["plugin/package.json","agent/package.json","abap2js/package.json","abap2js/lib/project.js"],
-  samples:["package.json"],
+  samples:["package.json","gallery/studio.js"],
   "samples-stack":["package.json"],
   docs:[
-    ...["versions","agents","ecosystem","getting-started","migration-from-abap2ui5",
+    ...["versions","roadmap","agents","ecosystem","getting-started","migration-from-abap2ui5",
       "project-structure","tools","typescript","vs-abap2ui5"].map(name=>"docs/guide/"+name+".md"),
     "docs/api/app-interface.md","docs/api/client.md","docs/examples/list.md",
     "docs/reference/deployment.md","docs/reference/protocol.md","docs/.vitepress/config.mjs",
@@ -26,6 +26,9 @@ const repos={
 };
 const plan=[];
 if(file)for(const [dir,paths] of Object.entries(repos)){
+  const phase=process.env.RELEASE_PHASE;
+  const group=["core","samples"].includes(dir)?dir:"channel";
+  if(phase && phase!=="plan" && phase!==group)continue;
   const cwd="../"+dir;
   const run=(cmd,...args)=>execFileSync(cmd,args,{cwd,encoding:"utf8"}).trim();
   const changes=[];
@@ -34,6 +37,10 @@ if(file)for(const [dir,paths] of Object.entries(repos)){
     let dst=src;
     for(const key of ["reference","runtime","samples","core"])
       dst=dst.replaceAll(stable[key],next[key]);
+    if(path==="ROADMAP.md") dst=dst.replace("Version "+next.core+" adds","Version "+stable.core+" adds");
+    if(path==="docs/guide/getting-started.md" && !src.includes("^"+next.core))
+      dst=dst.replace("^"+next.core+"`","^"+stable.core+" || ^"+next.core+"`");
+    if(path==="docs/guide/roadmap.md") dst=src.replace("Stable is plugin "+stable.core+" with samples "+stable.samples,"Stable is plugin "+next.core+" with samples "+next.samples);
     if(path==="package.json"&&dir==="samples"){
       const peer=JSON.parse(src).peerDependencies["@cap2ui5/cds-plugin"];
       const latest=JSON.parse(dst).peerDependencies["@cap2ui5/cds-plugin"];
@@ -43,7 +50,16 @@ if(file)for(const [dir,paths] of Object.entries(repos)){
     if(path.endsWith(".json"))JSON.parse(dst);
     if(dst!==src)changes.push([path,dst]);
   }
+  if(dir==="cap2UI5.github.io" && phase==="channel" && process.env.CHANNEL_LOAD){
+    changes.push(["load.json",process.env.CHANNEL_LOAD]);
+  }
   if(!changes.length)continue;
+  const version=dir==="samples"?next.samples:next.core;
+  for(const path of dir==="core"?["plugin/CHANGELOG.md","agent/CHANGELOG.md","abap2js/CHANGELOG.md"]:dir==="samples"?["CHANGELOG.md"]:[]){
+    const log=read(cwd+"/"+path);
+    assert.ok(log.includes("## [Unreleased]")&&!log.includes("## ["+version+"]"));
+    changes.push([path,log.replace("## [Unreleased]","## [Unreleased]\n\n## ["+version+"] - "+new Date().toISOString().slice(0,10))]);
+  }
   const repo="cap2UI5/"+(dir==="core"?"cap2UI5":dir);
   console.log(repo,changes.map(([p])=>p));
   if(publish){
@@ -59,6 +75,10 @@ if(publish)for(const {repo,cwd,changes,run} of plan){
   const title="Prepare "+next.core+" with samples "+next.samples;
   run("git","switch","-c",branch);
   for(const [path,dst] of changes)writeFileSync(cwd+"/"+path,dst);
+  if(changes.some(([p])=>p==="package.json") && run("git","ls-files","package-lock.json")){
+    run("npm","install","--package-lock-only","--ignore-scripts","--no-audit","--no-fund");
+    run("git","add","package-lock.json");
+  }
   run("git","add","--",...changes.map(([p])=>p));
   run("git","diff","--cached","--check");
   run("git","commit","-m",title);

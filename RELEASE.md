@@ -25,3 +25,37 @@ docs, samples, samples-stack and cap2UI5.github.io. Run from .github.
    those changes in samples. The default check is read-only. Cross-site
    checks run daily and on manual dispatch. For rollback restore the
    previous reviewed pins and rerun checks before moving any dist-tag.
+
+## Coordinate a release
+
+Use **Coordinate release** on main. Protect the release environment with
+reviewers. Supply a short-lived RELEASE_GITHUB_TOKEN scoped to the six repos
+for writing contents and draft PRs, reading Actions and checks and updating
+workflow pins. Never supply npm credentials. Configure npm Trusted Publishers
+for each package in its owning repo and confirm the workflow file names above.
+The generator needs its first publication separately.
+
+Use the same inputs for each phase. Without a samples version the coordinator
+proposes the next patch, preserving prior peer ranges and adding the new one.
+Use an explicit version for a different scope. The phases are resumable at
+review boundaries. Never repeat a successful tag operation.
+
+1. Run plan. Review the proposed versions and affected files.
+2. Run core. Review and merge the draft after CI.
+3. Run tag-core. The green main commit gets a lightweight tag that starts
+   release.yml. Wait for all three core packages to reach npm with provenance.
+4. Run samples. Keep core main at its tag through the channel phase. Review
+   the sample changes and merge after CI. Run tag-samples.
+5. Run channel. This checks registry versions, peer ranges and attestations
+   and runs the fresh consumer test before drafting dependent updates.
+   Merge the stack, docs and website before the community manifest.
+6. Dispatch Stable channel to check all deployed sites.
+
+Run the read-only plan locally with `node scripts/coordinate.mjs 0.12.0`.
+An existing branch or tag is a stop condition. Inspect partially created
+drafts before resuming. Never move a published tag.
+
+The channel phase retrieves the postgres-load artifact from the successful
+push CI for the exact core commit. The website validates all eight rows
+before the coordinator includes load.json in its draft. The measured
+runtime may be a candidate. The status page displays the measured version.
