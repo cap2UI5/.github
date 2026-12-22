@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://cap2ui5.github.io/"><img src="https://raw.githubusercontent.com/cap2UI5/.github/main/profile/cover.svg" alt="cap2UI5 — Build UI5 apps entirely from your CAP backend" width="100%"></a>
+  <a href="https://cap2ui5.github.io/"><img src="https://raw.githubusercontent.com/cap2UI5/.github/main/profile/cover.svg" alt="cap2UI5 — Build UI5 apps purely in JavaScript" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://cap2ui5.github.io/samples/lab.html"><strong>Open the code lab ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://cap2ui5.github.io/samples/lab.html"><strong>Open the playground ↗</strong></a> &nbsp; · &nbsp;
   <a href="https://cap2ui5.github.io/docs/guide/getting-started">Quickstart</a> &nbsp; · &nbsp;
   <a href="https://cap2ui5.github.io/samples/">76 examples</a> &nbsp; · &nbsp;
   <a href="https://cap2ui5.github.io/docs/">Documentation</a>
@@ -16,6 +16,14 @@
 
 Write UI5 views and event handlers in **JavaScript or TypeScript** alongside your CAP services.
 The plugin hosts the abap2UI5 runtime. The browser renders UI5 controls, CAP handles events and your database stores the draft.
+
+[For developers](https://cap2ui5.github.io/docs/guide/getting-started) · [For managers](https://cap2ui5.github.io/docs/guide/managers) · [For architects](https://cap2ui5.github.io/docs/guide/architects)
+
+## Try it in your browser
+
+- Design a form in the [Layout Editor](https://cap2ui5.github.io/samples/studio.html?tool=layout) or describe it in the [AI App Builder](https://cap2ui5.github.io/samples/studio.html?tool=builder). Export a CAP project from the playground.
+- [Convert an ABAP class](https://cap2ui5.github.io/samples/studio.html?tool=convert) and review the JavaScript side by side with your source.
+- [Explore simulated integrations](https://cap2ui5.github.io/samples/studio.html?tool=integrations) or [take over an order from an agent](https://cap2ui5.github.io/samples/studio.html?tool=agent). Both demos use local data.
 
 ## Start with one event
 
