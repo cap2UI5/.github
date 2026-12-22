@@ -1,22 +1,17 @@
 # cap2UI5 roadmap
 
-These are proposed milestones. Release tags and npm identify shipped work.
-Discuss priorities in [Discussions](https://github.com/cap2UI5/cap2UI5/discussions).
+[Stable 0.10.0](https://cap2ui5.github.io/docs/guide/versions) ships the
+plugin, translator and agent with samples 0.5.2 and runtime 1.152.0.
+[Project status](https://cap2ui5.github.io/status.html) tracks CI and load results.
 
-| Target | User outcome | Acceptance check |
-| --- | --- | --- |
-| 0.9.1 | Keep all installation paths aligned | Verify registry peers, ZIP starter, homepage, stack and stable guide together. |
-| 0.10 | Find a working example and adapt it in TypeScript | Open a sample by link, compare ABAP and JavaScript and start its downloaded project. |
-| 0.11 | Deploy a CAP application with real integrations | Test a bound database and destination, role mapping and tenant isolation in a dedicated BTP space. |
-| 0.12 | Run an agent-assisted workflow | Demonstrate a read, a handover and a human-confirmed change with audit evidence. |
-| 0.13 | Size production processes | Compare 1 and 4 processes on PostgreSQL, publish tail latency and verify the upstream runtime contract before enabling overlap. |
-| 1.0 | Upgrade against a documented public API | Publish supported versions, migration tests, compatibility policy and reproducible load results. |
+| Proposed milestone | Acceptance evidence |
+| --- | --- |
+| 0.10.1 | All 76 gallery TypeScript downloads compile. Cross-site links and the published channel agree. |
+| 0.11.0 | Install create-cap2ui5 from npm and run Hello, CRUD, master-detail and bookshop projects. |
+| 0.12.0 | Compare one and four processes, reject overload before transactions, demonstrate user and tenant isolation with the upstream runtime. |
+| 0.13.0 | Build the MTA locally, then validate identity, destinations, Work Zone, order approvals and tenant isolation in an approved test space. |
+| 0.14.0 | Translate 100 pinned ABAP classes. Report translations and differential tests separately. |
+| 1.0 | Document the supported API, migration guarantees and operating limits. Rehearse upgrades, rollback and cloud deployment. |
 
-At each release, link the release notes here, review remaining work and update
-the stable documentation pins. Keep unreleased capabilities under Next.
-
-## Shipped
-
-[0.9.0](https://cap2ui5.github.io/docs/guide/versions) split the plugin,
-translator and optional agent into separate packages. The stable quickstart
-uses samples 0.5.1 and runtime 1.152.0.
+At release time follow [the channel checklist](RELEASE.md) and update
+[the guide](https://cap2ui5.github.io/docs/guide/roadmap).

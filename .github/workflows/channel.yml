@@ -1,0 +1,48 @@
+name: Stable channel
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "24 6 * * *"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: .github
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          repository: cap2UI5/cap2UI5
+          path: core
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          repository: cap2UI5/samples
+          path: samples
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          repository: cap2UI5/samples-stack
+          path: samples-stack
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          repository: cap2UI5/docs
+          path: docs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          repository: cap2UI5/cap2UI5.github.io
+          path: cap2UI5.github.io
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: node scripts/portal.mjs && node scripts/release.mjs
+        working-directory: .github
+      - if: github.event_name != 'pull_request'
+        run: node .github/scripts/smoke.mjs
