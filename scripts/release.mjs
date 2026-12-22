@@ -14,7 +14,13 @@ const repos={
   core:["plugin/package.json","agent/package.json","abap2js/package.json","abap2js/lib/project.js"],
   samples:["package.json"],
   "samples-stack":["package.json"],
-  docs:["docs/guide/versions.md","docs/.vitepress/config.mjs","scripts/reference.mjs",".github/workflows/check.yml",".github/workflows/deploy.yml"],
+  docs:[
+    ...["versions","agents","ecosystem","getting-started","migration-from-abap2ui5",
+      "project-structure","tools","typescript","vs-abap2ui5"].map(name=>"docs/guide/"+name+".md"),
+    "docs/api/app-interface.md","docs/api/client.md","docs/examples/list.md",
+    "docs/reference/deployment.md","docs/reference/protocol.md","docs/.vitepress/config.mjs",
+    "scripts/reference.mjs",".github/workflows/check.yml",".github/workflows/deploy.yml"
+  ],
   "cap2UI5.github.io":["index.html","status.html"],
   ".github":["stable.json","ROADMAP.md"]
 };
@@ -28,6 +34,12 @@ if(file)for(const [dir,paths] of Object.entries(repos)){
     let dst=src;
     for(const key of ["reference","runtime","samples","core"])
       dst=dst.replaceAll(stable[key],next[key]);
+    if(path==="package.json"&&dir==="samples"){
+      const peer=JSON.parse(src).peerDependencies["@cap2ui5/cds-plugin"];
+      const latest=JSON.parse(dst).peerDependencies["@cap2ui5/cds-plugin"];
+      if(!peer.split(" || ").includes("^"+next.core))
+        dst=dst.replace(JSON.stringify(latest),JSON.stringify(peer+" || ^"+next.core));
+    }
     if(path.endsWith(".json"))JSON.parse(dst);
     if(dst!==src)changes.push([path,dst]);
   }
@@ -62,6 +74,9 @@ if(!file){
   for(const workflow of ["check","deploy"])
     assert.ok(read("../docs/.github/workflows/"+workflow+".yml").includes(stable.reference),workflow);
   assert.ok(read("../cap2UI5.github.io/index.html").includes("Stable "+stable.core));
+  const quickstart=read("../docs/docs/guide/getting-started.md");
+  for(const marker of ["@cap2ui5/cds-plugin@"+stable.core,"@cap2ui5/samples@"+stable.samples])
+    assert.ok(quickstart.includes(marker),marker);
   const versions=read("../docs/docs/guide/versions.md");
   for(const marker of ["plugin "+stable.core,"samples "+stable.samples,stable.runtime])
     assert.ok(versions.includes(marker),marker);
