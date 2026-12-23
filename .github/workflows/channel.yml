@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24
-      - run: node scripts/portal.mjs && node scripts/release.mjs
+      - run: node --test scripts/coordinate.test.mjs && node scripts/portal.mjs && node scripts/release.mjs
         working-directory: .github
       - if: github.event_name != 'pull_request'
         run: node .github/scripts/smoke.mjs

@@ -21,3 +21,14 @@ gallery, a troubleshooting example to the guide, or a mock response to a
 workshop. Open a contributor task with the expected result. Maintainers can
 add `good first issue` when the work is self-contained and has local checks.
 Use `help wanted` for larger tasks that would benefit from another contributor.
+
+## Find a first task
+
+- **Docs** · Reproduce an admission timeout and document when to retry.
+- **Gallery** · Test the category filter using only the keyboard.
+- **Integration stack** · Trace a refused approval with the mock users.
+- **Translator** · Check the file and line reported for an unsupported loop.
+
+Ask a question in [Discussions](https://github.com/cap2UI5/cap2UI5/discussions)
+or use the contributor task template. Include the smallest reproducible
+example, the expected result and the exact local check.
